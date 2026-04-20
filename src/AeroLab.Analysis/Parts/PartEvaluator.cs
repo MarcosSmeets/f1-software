@@ -16,12 +16,16 @@ public sealed class PartEvaluator
     public PartEvaluationResult Evaluate(Run baseline, Run candidate)
     {
         if (baseline.Points.Count != candidate.Points.Count)
+        {
             throw new ArgumentException("Runs must have matching point counts (same sweep).");
+        }
 
         int n = baseline.Points.Count;
         var deltas = new double[n];
         for (int i = 0; i < n; i++)
+        {
             deltas[i] = candidate.Points[i].Coeff.CL - baseline.Points[i].Coeff.CL;
+        }
 
         double mean = deltas.Average();
         double variance = n > 1

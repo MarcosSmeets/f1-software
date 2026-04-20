@@ -73,7 +73,11 @@ public partial class ComplianceViewModel : ViewModelBase
 
     private void RenderPlot()
     {
-        if (_plot is null) return;
+        if (_plot is null)
+        {
+            return;
+        }
+
         var plt = _plot.Plot;
         plt.Clear();
 

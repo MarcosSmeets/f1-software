@@ -48,13 +48,17 @@ public sealed class ParquetRunRepository : IRunRepository
     {
         string path = Path.Combine(_root, $"{runId:D}.parquet");
         if (!File.Exists(path))
+        {
             return null;
+        }
 
         await using var fs = File.OpenRead(path);
         IList<RunParquetRecord> rows =
             await ParquetSerializer.DeserializeAsync<RunParquetRecord>(fs, cancellationToken: cancellationToken);
         if (rows.Count == 0)
+        {
             return null;
+        }
 
         RunParquetRecord head = rows[0];
         var metaId = Guid.Parse(head.RunId);
@@ -88,7 +92,9 @@ public sealed class ParquetRunRepository : IRunRepository
         foreach (string path in Directory.EnumerateFiles(_root, "*.parquet"))
         {
             if (Guid.TryParse(Path.GetFileNameWithoutExtension(path), out Guid id))
+            {
                 ids.Add(id);
+            }
         }
 
         return Task.FromResult<IReadOnlyList<Guid>>(ids);

@@ -22,7 +22,8 @@ public partial class PartsViewModel : ViewModelBase
     [ObservableProperty] private double _meanDeltaCl;
     [ObservableProperty] private double _pValue;
     [ObservableProperty] private double _tValue;
-    [ObservableProperty] private string _statusText =
+    [ObservableProperty]
+    private string _statusText =
         "Compara baseline vs config com +5% CL (mesmo plano de varrimento).";
 
     public PartsViewModel(SyntheticRunGenerator generator, PartEvaluator evaluator)
@@ -75,7 +76,9 @@ public partial class PartsViewModel : ViewModelBase
     private void RenderBreakdownPlots(IReadOnlyList<PartsDeltaBuckets.Bucket> buckets)
     {
         if (buckets.Count == 0)
+        {
             return;
+        }
 
         double[] xs = Enumerable.Range(0, buckets.Count).Select(i => (double)i).ToArray();
         double[] dcl = buckets.Select(b => b.MeanDeltaCl).ToArray();
@@ -91,7 +94,10 @@ public partial class PartsViewModel : ViewModelBase
             var bp = p.Add.Bars(xs, dcl);
             bp.LegendText = "ΔCL";
             for (int i = 0; i < bp.Bars.Count && i < buckets.Count; i++)
+            {
                 bp.Bars[i].Label = buckets[i].Label;
+            }
+
             p.Axes.AutoScale();
             _clBreakPlot.Refresh();
         }
@@ -106,7 +112,10 @@ public partial class PartsViewModel : ViewModelBase
             var bp = p.Add.Bars(xs, dcd);
             bp.LegendText = "ΔCD";
             for (int i = 0; i < bp.Bars.Count && i < buckets.Count; i++)
+            {
                 bp.Bars[i].Label = buckets[i].Label;
+            }
+
             p.Axes.AutoScale();
             _cdBreakPlot.Refresh();
         }

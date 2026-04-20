@@ -9,7 +9,9 @@ public sealed class AeroMapBuilder : IAeroMapBuilder
     public AeroMap Build(Run run, int frontResolution = 41, int rearResolution = 41)
     {
         if (run.Points.Count == 0)
+        {
             throw new ArgumentException("Run contains no aero points.", nameof(run));
+        }
 
         var axes = ExtractAxes(run.Points);
 
@@ -34,13 +36,15 @@ public sealed class AeroMapBuilder : IAeroMapBuilder
             var copInterp = new BicubicGrid(axes.FrontNodes, axes.RearNodes, copGrid);
 
             for (int i = 0; i < frontResolution; i++)
-            for (int j = 0; j < rearResolution; j++)
             {
-                double f = frontAxis[i];
-                double r = rearAxis[j];
-                cl[i, j, k] = clInterp.Interpolate(f, r);
-                cd[i, j, k] = cdInterp.Interpolate(f, r);
-                cop[i, j, k] = copInterp.Interpolate(f, r);
+                for (int j = 0; j < rearResolution; j++)
+                {
+                    double f = frontAxis[i];
+                    double r = rearAxis[j];
+                    cl[i, j, k] = clInterp.Interpolate(f, r);
+                    cd[i, j, k] = cdInterp.Interpolate(f, r);
+                    cop[i, j, k] = copInterp.Interpolate(f, r);
+                }
             }
         }
 
@@ -67,7 +71,11 @@ public sealed class AeroMapBuilder : IAeroMapBuilder
         {
             int i = IndexOf(frontNodes, point.Height.Front.Value);
             int j = IndexOf(rearNodes, point.Height.Rear.Value);
-            if (i < 0 || j < 0) continue;
+            if (i < 0 || j < 0)
+            {
+                continue;
+            }
+
             cl[i, j] = point.Coeff.CL;
             cd[i, j] = point.Coeff.CD;
             cop[i, j] = point.Coeff.CoPx;
@@ -79,17 +87,30 @@ public sealed class AeroMapBuilder : IAeroMapBuilder
     private static int IndexOf(double[] nodes, double value)
     {
         for (int i = 0; i < nodes.Length; i++)
+        {
             if (Math.Abs(nodes[i] - value) < 1e-6)
+            {
                 return i;
+            }
+        }
+
         return -1;
     }
 
     private static double[] LinSpace(double min, double max, int count)
     {
-        if (count == 1) return new[] { (min + max) / 2.0 };
+        if (count == 1)
+        {
+            return new[] { (min + max) / 2.0 };
+        }
+
         double step = (max - min) / (count - 1);
         var arr = new double[count];
-        for (int i = 0; i < count; i++) arr[i] = min + i * step;
+        for (int i = 0; i < count; i++)
+        {
+            arr[i] = min + i * step;
+        }
+
         return arr;
     }
 

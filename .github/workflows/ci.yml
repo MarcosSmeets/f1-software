@@ -35,6 +35,20 @@ jobs:
       - name: Restore
         run: dotnet restore AeroLab.sln
 
+      - name: Verify formatting (dotnet format)
+        run: dotnet format AeroLab.sln --verify-no-changes --severity error --no-restore
+
+      - name: Vulnerable packages audit
+        run: |
+          set -e
+          echo "== transitive =="
+          dotnet list AeroLab.sln package --vulnerable --include-transitive > vuln.txt || true
+          cat vuln.txt
+          if grep -E "High|Critical" vuln.txt; then
+            echo "::error::High or Critical vulnerable packages detected"
+            exit 1
+          fi
+
       - name: Build
         run: dotnet build AeroLab.sln -c Release --no-restore
 

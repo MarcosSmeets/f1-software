@@ -11,7 +11,10 @@ public sealed class LoessSmoother
     public LoessSmoother(double span = 0.3)
     {
         if (span is <= 0 or > 1)
+        {
             throw new ArgumentOutOfRangeException(nameof(span));
+        }
+
         _span = span;
     }
 
@@ -19,7 +22,9 @@ public sealed class LoessSmoother
     public double[] Smooth(double[] x, double[] y)
     {
         if (x.Length != y.Length || x.Length == 0)
+        {
             throw new ArgumentException("x and y must have the same non-zero length.");
+        }
 
         int n = x.Length;
         var smoothed = new double[n];
@@ -36,12 +41,21 @@ public sealed class LoessSmoother
             int lo = 0, hi = n - 1;
             while (hi - lo + 1 > k)
             {
-                if (Math.Abs(xs[lo] - xi) > Math.Abs(xs[hi] - xi)) lo++;
-                else hi--;
+                if (Math.Abs(xs[lo] - xi) > Math.Abs(xs[hi] - xi))
+                {
+                    lo++;
+                }
+                else
+                {
+                    hi--;
+                }
             }
 
             double bandwidth = Math.Max(Math.Abs(xs[hi] - xi), Math.Abs(xs[lo] - xi));
-            if (bandwidth < 1e-12) bandwidth = 1e-12;
+            if (bandwidth < 1e-12)
+            {
+                bandwidth = 1e-12;
+            }
 
             double sumW = 0, sumWx = 0, sumWy = 0, sumWxx = 0, sumWxy = 0;
             for (int j = lo; j <= hi; j++)

@@ -49,13 +49,18 @@ public partial class AeroMapViewModel : ViewModelBase
 
     partial void OnYawSliceIndexChanged(int value)
     {
-        if (_lastMap is not null) Render(_lastMap);
+        if (_lastMap is not null)
+            Render(_lastMap);
     }
 
     [RelayCommand]
     private async Task GenerateAsync()
     {
-        if (_clControl is null || _cdControl is null) return;
+        if (_clControl is null || _cdControl is null)
+        {
+            return;
+        }
+
         IsBusy = true;
         StatusText = "Gerando varrimento de túnel...";
         try
@@ -86,7 +91,11 @@ public partial class AeroMapViewModel : ViewModelBase
 
     private void Render(AeroMap map)
     {
-        if (_clControl is null || _cdControl is null) return;
+        if (_clControl is null || _cdControl is null)
+        {
+            return;
+        }
+
         int slice = System.Math.Clamp(YawSliceIndex, 0, map.YawAxis.Length - 1);
 
         ApplyHeatmap(_clControl, map, slice, useMagma: false, label: "CL");
@@ -127,15 +136,27 @@ public partial class AeroMapViewModel : ViewModelBase
         int m = cube.GetLength(1);
         var grid = new double[m, n];
         for (int i = 0; i < n; i++)
-        for (int j = 0; j < m; j++)
-            grid[j, i] = cube[i, j, k];
+        {
+            for (int j = 0; j < m; j++)
+            {
+                grid[j, i] = cube[i, j, k];
+            }
+        }
+
         return grid;
     }
 
     private static double Max3D(double[,,] cube)
     {
         double max = double.MinValue;
-        foreach (var v in cube) if (v > max) max = v;
+        foreach (var v in cube)
+        {
+            if (v > max)
+            {
+                max = v;
+            }
+        }
+
         return max;
     }
 
@@ -143,16 +164,24 @@ public partial class AeroMapViewModel : ViewModelBase
     {
         double best = 0;
         for (int i = 0; i < map.FrontHeightCount; i++)
-        for (int j = 0; j < map.RearHeightCount; j++)
-        for (int k = 0; k < map.YawCount; k++)
         {
-            double cd = map.CD[i, j, k];
-            if (cd > 0)
+            for (int j = 0; j < map.RearHeightCount; j++)
             {
-                double ld = map.CL[i, j, k] / cd;
-                if (ld > best) best = ld;
+                for (int k = 0; k < map.YawCount; k++)
+                {
+                    double cd = map.CD[i, j, k];
+                    if (cd > 0)
+                    {
+                        double ld = map.CL[i, j, k] / cd;
+                        if (ld > best)
+                        {
+                            best = ld;
+                        }
+                    }
+                }
             }
         }
+
         return best;
     }
 }

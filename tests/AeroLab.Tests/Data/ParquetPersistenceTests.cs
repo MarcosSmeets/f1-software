@@ -26,7 +26,9 @@ public class ParquetPersistenceTests
         loaded!.Id.Should().Be(original.Id);
         loaded.Points.Count.Should().Be(original.Points.Count);
         loaded.Points[0].Coeff.CL.Should().BeApproximately(original.Points[0].Coeff.CL, 1e-9);
-        try { Directory.Delete(dir, true); } catch { /* ignore */ }
+        try
+        { Directory.Delete(dir, true); }
+        catch { /* ignore */ }
     }
 
     [Fact]
@@ -40,6 +42,8 @@ public class ParquetPersistenceTests
         loaded.Should().NotBeNull();
         loaded!.Name.Should().Be("test-session");
         Directory.Exists(store.GetRunsDirectory(m.Id)).Should().BeTrue();
-        try { Directory.Delete(baseDir, true); } catch { /* ignore */ }
+        try
+        { Directory.Delete(baseDir, true); }
+        catch { /* ignore */ }
     }
 }

@@ -11,7 +11,9 @@ public static class AppFileDialogs
     public static async Task<IStorageFolder?> PickFolderAsync(string title)
     {
         if (MainWindow is null)
+        {
             return null;
+        }
 
         var opts = new FolderPickerOpenOptions { Title = title, AllowMultiple = false };
         IReadOnlyList<IStorageFolder> folders = await MainWindow.StorageProvider.OpenFolderPickerAsync(opts);
@@ -21,7 +23,9 @@ public static class AppFileDialogs
     public static async Task<IStorageFile?> PickCsvAsync(string title)
     {
         if (MainWindow is null)
+        {
             return null;
+        }
 
         var opts = new FilePickerOpenOptions
         {

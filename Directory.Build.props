@@ -11,5 +11,11 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <AccelerateBuild>true</AccelerateBuild>
     <Deterministic>true</Deterministic>
+
+    <!-- Code quality: built-in .NET analyzers + style enforcement -->
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <CodeAnalysisTreatWarningsAsErrors>false</CodeAnalysisTreatWarningsAsErrors>
   </PropertyGroup>
 </Project>

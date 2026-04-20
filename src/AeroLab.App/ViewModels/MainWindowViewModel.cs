@@ -31,11 +31,15 @@ public sealed partial class MainWindowViewModel : ViewModelBase
     {
         Avalonia.Platform.Storage.IStorageFolder? picked = await AppFileDialogs.PickFolderAsync("Exportar pasta AeroLab");
         if (picked is null)
+        {
             return;
+        }
 
         string? dest = AppFileDialogs.TryLocalPath(picked);
         if (string.IsNullOrEmpty(dest))
+        {
             return;
+        }
 
         await _exportService.ExportWorkspaceFolderAsync(dest, Workspace);
         WorkspaceSummary = $"Export guardado em: {dest}";
@@ -46,7 +50,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase
     {
         Avalonia.Platform.Storage.IStorageFile? file = await AppFileDialogs.PickCsvAsync("Importar CSV de corrida");
         if (file is null)
+        {
             return;
+        }
 
         await using Stream stream = await file.OpenReadAsync();
         using var reader = new StreamReader(stream);

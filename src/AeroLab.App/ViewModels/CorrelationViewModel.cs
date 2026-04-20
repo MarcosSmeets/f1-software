@@ -20,7 +20,8 @@ public partial class CorrelationViewModel : ViewModelBase
     private AeroMap? _lastTunnelMap;
     private AeroMap? _lastCfdMap;
 
-    [ObservableProperty] private string _statusText =
+    [ObservableProperty]
+    private string _statusText =
         "Gera runs de túnel e CFD com o mesmo plano e seed, depois correlaciona.";
 
     [ObservableProperty] private int _seed = 42;
@@ -63,7 +64,11 @@ public partial class CorrelationViewModel : ViewModelBase
     [RelayCommand]
     private async Task GenerateAsync()
     {
-        if (_scatterCl is null || _heatmapDiv is null) return;
+        if (_scatterCl is null || _heatmapDiv is null)
+        {
+            return;
+        }
+
         IsBusy = true;
         StatusText = "Gerando túnel + CFD…";
         try
@@ -103,10 +108,15 @@ public partial class CorrelationViewModel : ViewModelBase
 
     private void RenderScatter(double[] tunnelCl, double[] cfdCl)
     {
-        if (_scatterCl is null) return;
+        if (_scatterCl is null)
+        {
+            return;
+        }
+
         var plot = _scatterCl.Plot;
         plot.Clear();
-        if (tunnelCl.Length == 0) { _scatterCl.Refresh(); return; }
+        if (tunnelCl.Length == 0)
+        { _scatterCl.Refresh(); return; }
         var sig = plot.Add.Scatter(tunnelCl, cfdCl);
         sig.LineWidth = 0;
         sig.MarkerSize = 7;
@@ -121,14 +131,22 @@ public partial class CorrelationViewModel : ViewModelBase
 
     private void RenderDivergence(AeroMap tunnel, AeroMap cfd)
     {
-        if (_heatmapDiv is null) return;
+        if (_heatmapDiv is null)
+        {
+            return;
+        }
+
         int k = Math.Clamp(YawSliceIndex, 0, tunnel.YawAxis.Length - 1);
         int nf = tunnel.FrontHeightAxis.Length;
         int nr = tunnel.RearHeightAxis.Length;
         var delta = new double[nf, nr];
         for (int i = 0; i < nf; i++)
-        for (int j = 0; j < nr; j++)
-            delta[j, i] = tunnel.CL[i, j, k] - cfd.CL[i, j, k];
+        {
+            for (int j = 0; j < nr; j++)
+            {
+                delta[j, i] = tunnel.CL[i, j, k] - cfd.CL[i, j, k];
+            }
+        }
 
         var plot = _heatmapDiv.Plot;
         plot.Clear();

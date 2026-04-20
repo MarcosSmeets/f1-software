@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using AeroLab.Analysis.AeroMaps;
 using AeroLab.Analysis.Correlation;
 using AeroLab.Analysis.Parts;
@@ -11,6 +12,7 @@ using AeroLab.Data.Persistence;
 using AeroLab.Data.Synthetic;
 using Avalonia;
 using Microsoft.Extensions.DependencyInjection;
+using Serilog;
 
 namespace AeroLab.App;
 
@@ -21,8 +23,26 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        Services = BuildServices();
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        LoggingSetup.ConfigureGlobalLogger();
+        AppDomain.CurrentDomain.UnhandledException += OnUnhandledException;
+        TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+
+        try
+        {
+            Log.Information("AeroLab starting (pid {Pid})", Environment.ProcessId);
+            Services = BuildServices();
+            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        }
+        catch (Exception ex)
+        {
+            Log.Fatal(ex, "AeroLab terminated unexpectedly");
+            throw;
+        }
+        finally
+        {
+            Log.Information("AeroLab shutting down");
+            Log.CloseAndFlush();
+        }
     }
 
     public static AppBuilder BuildAvaloniaApp()
@@ -34,6 +54,8 @@ public static class Program
     private static IServiceProvider BuildServices()
     {
         var services = new ServiceCollection();
+
+        services.AddAeroLabLogging();
 
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IAeroMapBuilder, AeroMapBuilder>();
@@ -60,5 +82,23 @@ public static class Program
         services.AddTransient<MainWindowViewModel>();
 
         return services.BuildServiceProvider();
+    }
+
+    private static void OnUnhandledException(object sender, UnhandledExceptionEventArgs e)
+    {
+        if (e.ExceptionObject is Exception ex)
+        {
+            Log.Fatal(ex, "Unhandled exception (terminating={IsTerminating})", e.IsTerminating);
+        }
+        else
+        {
+            Log.Fatal("Unhandled non-exception error object: {Obj}", e.ExceptionObject);
+        }
+    }
+
+    private static void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
+    {
+        Log.Error(e.Exception, "Unobserved task exception");
+        e.SetObserved();
     }
 }

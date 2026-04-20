@@ -20,7 +20,9 @@ public partial class ComplianceView : UserControl
         {
             var plot = this.FindControl<ScottPlot.Avalonia.AvaPlot>("CompliancePlotControl");
             if (plot is not null)
+            {
                 vm.AttachPlot(plot);
+            }
         }
     }
 }

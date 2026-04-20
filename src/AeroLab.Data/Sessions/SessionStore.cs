@@ -56,7 +56,9 @@ public sealed class SessionStore
     {
         string path = Path.Combine(GetSessionDirectory(sessionId), "session.json");
         if (!File.Exists(path))
+        {
             return null;
+        }
 
         string json = File.ReadAllText(path);
         return JsonSerializer.Deserialize<SessionManifest>(json, JsonOptions);

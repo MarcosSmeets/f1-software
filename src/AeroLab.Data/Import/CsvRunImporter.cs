@@ -15,14 +15,21 @@ public static class CsvRunImporter
     {
         string? headerLine = reader.ReadLine();
         if (headerLine is null)
+        {
             throw new InvalidDataException("CSV is empty.");
+        }
 
         string[] headers = SplitCsv(headerLine);
         int idx(string name)
         {
             for (int i = 0; i < headers.Length; i++)
+            {
                 if (string.Equals(headers[i].Trim(), name, StringComparison.OrdinalIgnoreCase))
+                {
                     return i;
+                }
+            }
+
             return -1;
         }
 
@@ -42,7 +49,9 @@ public static class CsvRunImporter
         int iCopZ = idx("copz");
 
         if (iFh < 0 || iRh < 0 || iYaw < 0 || iCl < 0 || iCd < 0 || iCop < 0)
+        {
             throw new InvalidDataException("CSV missing required columns (front_mm, rear_mm, yaw_deg, cl, cd, copx).");
+        }
 
         Guid runId = Guid.NewGuid();
         DateTimeOffset ts = DateTimeOffset.UtcNow;
@@ -57,25 +66,47 @@ public static class CsvRunImporter
         {
             string? line = reader.ReadLine();
             if (string.IsNullOrWhiteSpace(line))
+            {
                 continue;
+            }
 
             string[] cols = SplitCsv(line);
             string Cell(int i) => i >= 0 && i < cols.Length ? cols[i] : "";
 
             if (iRun >= 0 && Guid.TryParse(Cell(iRun), out Guid gid))
+            {
                 runId = gid;
+            }
+
             if (iTs >= 0 && DateTimeOffset.TryParse(Cell(iTs), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTimeOffset dto))
+            {
                 ts = dto;
+            }
+
             if (iSrc >= 0 && Enum.TryParse(Cell(iSrc), ignoreCase: true, out RunSource parsed))
+            {
                 src = parsed;
+            }
+
             if (iCfg >= 0 && !string.IsNullOrWhiteSpace(Cell(iCfg)))
+            {
                 cfg = Cell(iCfg);
+            }
+
             if (iScale >= 0 && double.TryParse(Cell(iScale), CultureInfo.InvariantCulture, out double sc))
+            {
                 scale = sc;
+            }
+
             if (iSpeed >= 0 && double.TryParse(Cell(iSpeed), CultureInfo.InvariantCulture, out double sp))
+            {
                 speed = sp;
+            }
+
             if (iRe >= 0 && double.TryParse(Cell(iRe), CultureInfo.InvariantCulture, out double rv))
+            {
                 re = rv;
+            }
 
             double fh = double.Parse(Cell(iFh), CultureInfo.InvariantCulture);
             double rh = double.Parse(Cell(iRh), CultureInfo.InvariantCulture);
@@ -94,7 +125,9 @@ public static class CsvRunImporter
         }
 
         if (points.Count == 0)
+        {
             throw new InvalidDataException("No data rows.");
+        }
 
         var meta = new Dictionary<string, string>
         {

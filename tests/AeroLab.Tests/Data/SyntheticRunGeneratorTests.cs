@@ -40,7 +40,11 @@ public class SyntheticRunGeneratorTests
 
         bool anyDiff = false;
         for (int i = 0; i < a.Points.Count; i++)
-            if (a.Points[i].Coeff.CL != b.Points[i].Coeff.CL) { anyDiff = true; break; }
+        {
+            if (a.Points[i].Coeff.CL != b.Points[i].Coeff.CL)
+            { anyDiff = true; break; }
+        }
+
         anyDiff.Should().BeTrue();
     }
 
@@ -73,7 +77,10 @@ public class SyntheticRunGeneratorTests
         var injector = new NoiseInjector(rng, spec);
         var truth = new Coefficient(2.5, 1.0, 0.45);
         var samples = new List<double>();
-        for (int i = 0; i < 10_000; i++) samples.Add(injector.Apply(truth).CL - truth.CL);
+        for (int i = 0; i < 10_000; i++)
+        {
+            samples.Add(injector.Apply(truth).CL - truth.CL);
+        }
 
         double meanAbs = samples.Average(Math.Abs);
         double expectedSigma = spec.SigmaClIntercept + spec.SigmaClSlope * truth.CL;

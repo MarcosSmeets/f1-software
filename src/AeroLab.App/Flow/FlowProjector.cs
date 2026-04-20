@@ -1,6 +1,6 @@
 using System.Numerics;
-using Avalonia;
 using AeroLab.Analysis.FlowSynth;
+using Avalonia;
 
 namespace AeroLab.App.Flow;
 

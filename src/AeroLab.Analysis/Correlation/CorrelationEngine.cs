@@ -20,13 +20,19 @@ public sealed class CorrelationEngine : ICorrelationEngine
             double bestDist = double.MaxValue;
             for (int i = 0; i < cfdList.Count; i++)
             {
-                if (usedCfd.Contains(i)) continue;
+                if (usedCfd.Contains(i))
+                {
+                    continue;
+                }
+
                 var cp = cfdList[i];
                 double df = Math.Abs(tp.Height.Front.Value - cp.Height.Front.Value);
                 double dr = Math.Abs(tp.Height.Rear.Value - cp.Height.Rear.Value);
                 double dy = Math.Abs(tp.Yaw.Sideslip.Value - cp.Yaw.Sideslip.Value);
                 if (df > options.HeightToleranceMm || dr > options.HeightToleranceMm || dy > options.YawToleranceDeg)
+                {
                     continue;
+                }
 
                 double d = df * df + dr * dr + dy * dy;
                 if (d < bestDist)

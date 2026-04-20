@@ -26,7 +26,9 @@ public sealed class WorkspaceState
     {
         double stallDefault = Math.Clamp(1.15 - LastPeakCl / 4.2, 0.05, 0.92);
         if (LastSweepPlan is null)
+        {
             return (3.0, stallDefault);
+        }
 
         double yawMid = LastSweepPlan.YawSteps <= 1
             ? LastSweepPlan.YawMin.Value

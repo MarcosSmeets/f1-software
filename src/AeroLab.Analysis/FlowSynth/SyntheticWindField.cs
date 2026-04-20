@@ -56,7 +56,10 @@ public sealed class SyntheticWindField
         bool below = p.Z < 0.05;
         Vec3 ground = Source(p, new Vec3(-1.5, 0, 0.05), strength);
         if (below)
+        {
             ground *= 1.5;
+        }
+
         Vec3 mirrorVel = Source(mirror, new Vec3(-1.5, 0, 0.05), strength);
         return ground + mirrorVel * (p.Z < 0 ? -1 : 1);
     }

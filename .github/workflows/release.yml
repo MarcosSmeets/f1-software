@@ -94,6 +94,13 @@ jobs:
           -c Release -r ${{ matrix.rid }} --self-contained true
           -o "${{ github.workspace }}/publish"
 
+      - name: Generate SBOM (CycloneDX)
+        shell: bash
+        run: |
+          dotnet tool install --global CycloneDX --version 4.1.0 || true
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          dotnet-CycloneDX src/AeroLab.App/AeroLab.App.csproj -o "${{ github.workspace }}/publish" -f sbom.xml -sv "${{ github.ref_name }}" || echo "SBOM generation failed (non-fatal)"
+
       - name: Zip (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -107,11 +114,20 @@ jobs:
         run: |
           (cd publish && zip -r "$GITHUB_WORKSPACE/AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.zip" .)
 
+      - name: Tarball (Linux)
+        if: matrix.rid == 'linux-x64'
+        shell: bash
+        run: |
+          tar -czf "$GITHUB_WORKSPACE/AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.tar.gz" -C publish .
+
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
           name: AeroLab-${{ matrix.rid }}
-          path: AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.zip
+          path: |
+            AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.zip
+            AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.tar.gz
+          if-no-files-found: ignore
 
   github_release:
     needs: publish
@@ -127,5 +143,7 @@ jobs:
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.zip
+          files: |
+            dist/*.zip
+            dist/*.tar.gz
           generate_release_notes: true

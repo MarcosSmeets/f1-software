@@ -4,6 +4,11 @@
 
 ![dotnet](https://img.shields.io/badge/.NET-8.0-blue)
 ![avalonia](https://img.shields.io/badge/Avalonia-11.2-8B5CF6)
+![ci](https://img.shields.io/github/actions/workflow/status/placeholder-org/f1-software/ci.yml?branch=main&label=CI)
+![codeql](https://img.shields.io/github/actions/workflow/status/placeholder-org/f1-software/codeql.yml?branch=main&label=CodeQL)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+📚 **Documentação**: [Arquitetura](docs/ARCHITECTURE.md) · [Glossário de Domínio](docs/DOMAIN.md) · [Contribuir](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## Módulos
 

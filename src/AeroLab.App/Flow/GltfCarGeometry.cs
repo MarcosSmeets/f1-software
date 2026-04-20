@@ -19,7 +19,9 @@ public static class GltfCarGeometry
             ModelRoot model = ModelRoot.ReadGLB(glbStream);
             List<(Vec3, Vec3)> raw = CollectEdges(model);
             if (raw.Count == 0)
+            {
                 return false;
+            }
 
             edges = NormalizeEdges(raw, targetLengthMeters: 5.5);
             return edges.Count > 0;
@@ -38,7 +40,9 @@ public static class GltfCarGeometry
         Scene scene = model.LogicalScenes.Count > 0 ? model.LogicalScenes[0] : throw new InvalidOperationException("GLB has no scenes.");
 
         foreach (Node root in scene.VisualChildren)
+        {
             Visit(root, Matrix4x4.Identity);
+        }
 
         void Visit(Node node, Matrix4x4 parentWorld)
         {
@@ -49,7 +53,9 @@ public static class GltfCarGeometry
                 {
                     Accessor? posAccessor = primitive.GetVertexAccessor("POSITION");
                     if (posAccessor is null)
+                    {
                         continue;
+                    }
 
                     IList<Vector3> positions = posAccessor.AsVector3Array();
                     foreach ((int i0, int i1, int i2) in primitive.GetTriangleIndices())
@@ -62,7 +68,9 @@ public static class GltfCarGeometry
             }
 
             foreach (Node child in node.VisualChildren)
+            {
                 Visit(child, world);
+            }
         }
 
         void AddEdge(Vector3 a, Vector3 b)
@@ -70,17 +78,23 @@ public static class GltfCarGeometry
             Vec3 va = ToVec3(a);
             Vec3 vb = ToVec3(b);
             if ((va - vb).LengthSquared < 1e-18)
+            {
                 return;
+            }
 
             long Q(double v) => (long)Math.Round(v * 10000.0, MidpointRounding.AwayFromZero);
             Vec3 lo = va;
             Vec3 hi = vb;
             if (LexGreater(va, vb))
+            {
                 (lo, hi) = (vb, va);
+            }
 
             var key = (Q(lo.X), Q(lo.Y), Q(lo.Z), Q(hi.X), Q(hi.Y), Q(hi.Z));
             if (segmentKeys.Add(key))
+            {
                 edges.Add((lo, hi));
+            }
         }
 
         return edges;
@@ -89,7 +103,9 @@ public static class GltfCarGeometry
     private static IReadOnlyList<(Vec3 A, Vec3 B)> NormalizeEdges(IReadOnlyList<(Vec3 A, Vec3 B)> edges, double targetLengthMeters)
     {
         if (edges.Count == 0)
+        {
             return Array.Empty<(Vec3, Vec3)>();
+        }
 
         Vec3 min = edges[0].A;
         Vec3 max = edges[0].A;
@@ -127,7 +143,9 @@ public static class GltfCarGeometry
 
         double lengthX = max.X - min.X;
         if (lengthX < 1e-9)
+        {
             return Array.Empty<(Vec3, Vec3)>();
+        }
 
         double scale = targetLengthMeters / lengthX;
 
@@ -147,9 +165,15 @@ public static class GltfCarGeometry
     private static bool LexGreater(Vec3 a, Vec3 b)
     {
         if (a.X != b.X)
+        {
             return a.X > b.X;
+        }
+
         if (a.Y != b.Y)
+        {
             return a.Y > b.Y;
+        }
+
         return a.Z > b.Z;
     }
 

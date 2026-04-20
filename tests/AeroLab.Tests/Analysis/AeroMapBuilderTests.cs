@@ -29,8 +29,13 @@ public class AeroMapBuilderTests
 
         double peak = double.MinValue;
         for (int i = 0; i < 61; i++)
-        for (int j = 0; j < 61; j++)
-            peak = Math.Max(peak, map.CL[i, j, 0]);
+        {
+            for (int j = 0; j < 61; j++)
+            {
+                peak = Math.Max(peak, map.CL[i, j, 0]);
+            }
+        }
+
         peak.Should().BeGreaterThan(2.5);
     }
 
@@ -49,8 +54,12 @@ public class AeroMapBuilderTests
         var grid = new BilinearGrid(x, y, f);
 
         for (int i = 0; i < 3; i++)
-        for (int j = 0; j < 3; j++)
-            grid.Interpolate(x[i], y[j]).Should().BeApproximately(f[i, j], 1e-9);
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                grid.Interpolate(x[i], y[j]).Should().BeApproximately(f[i, j], 1e-9);
+            }
+        }
     }
 
     [Fact]

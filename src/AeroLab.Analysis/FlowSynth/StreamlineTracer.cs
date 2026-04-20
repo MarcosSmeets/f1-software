@@ -27,10 +27,14 @@ public static class StreamlineTracer
             pts.Add(pos);
 
             if (!stopInside(pos))
+            {
                 break;
+            }
 
             if (double.IsNaN(pos.X) || pos.LengthSquared > 40000)
+            {
                 break;
+            }
         }
 
         return pts;
@@ -40,11 +44,13 @@ public static class StreamlineTracer
     public static IEnumerable<Vec3> SeedPlane(double yMin, double yMax, int ny, double xStart, double zMin, double zMax, int nz)
     {
         for (int i = 0; i < ny; i++)
-        for (int j = 0; j < nz; j++)
         {
-            double y = yMin + (yMax - yMin) * i / Math.Max(1, ny - 1);
-            double z = zMin + (zMax - zMin) * j / Math.Max(1, nz - 1);
-            yield return new Vec3(xStart, y, z);
+            for (int j = 0; j < nz; j++)
+            {
+                double y = yMin + (yMax - yMin) * i / Math.Max(1, ny - 1);
+                double z = zMin + (zMax - zMin) * j / Math.Max(1, nz - 1);
+                yield return new Vec3(xStart, y, z);
+            }
         }
     }
 }

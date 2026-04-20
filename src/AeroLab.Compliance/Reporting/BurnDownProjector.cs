@@ -7,7 +7,9 @@ public static class BurnDownProjector
         ProjectExhaustion(IReadOnlyList<(DateTimeOffset At, double CumulativeHours)> samples, double budgetHours)
     {
         if (samples.Count < 2)
+        {
             return (0, 0, null);
+        }
 
         DateTimeOffset t0 = samples[0].At;
         var xs = samples.Select(s => (s.At - t0).TotalDays).ToArray();
@@ -20,11 +22,15 @@ public static class BurnDownProjector
         double a = my - b * mx;
 
         if (b <= 1e-9)
+        {
             return (b, a, null);
+        }
 
         double daysToBudget = (budgetHours - a) / b;
         if (daysToBudget < 0 || double.IsNaN(daysToBudget))
+        {
             return (b, a, null);
+        }
 
         var exhaust = t0.AddDays(daysToBudget);
         return (b, a, exhaust);

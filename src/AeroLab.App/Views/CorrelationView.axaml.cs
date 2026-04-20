@@ -21,7 +21,9 @@ public partial class CorrelationView : UserControl
             var scatter = this.FindControl<ScottPlot.Avalonia.AvaPlot>("ScatterPlotControl");
             var heatmap = this.FindControl<ScottPlot.Avalonia.AvaPlot>("HeatmapPlotControl");
             if (scatter is not null && heatmap is not null)
+            {
                 vm.AttachPlots(scatter, heatmap);
+            }
         }
     }
 }

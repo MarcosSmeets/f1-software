@@ -10,7 +10,9 @@ public static class PartsDeltaBuckets
     public static IReadOnlyList<Bucket> ByYawRounded(Run baseline, Run candidate, int decimals = 1)
     {
         if (baseline.Points.Count != candidate.Points.Count)
+        {
             throw new ArgumentException("Runs must align.");
+        }
 
         var dict = new Dictionary<double, List<(double dCl, double dCd)>>();
 

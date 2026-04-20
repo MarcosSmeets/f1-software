@@ -23,15 +23,19 @@ public sealed class ThinPlateSpline2D
     public static ThinPlateSpline2D Fit(double[] x, double[] y, double[] z, double ridge = 1e-10)
     {
         if (x.Length != y.Length || x.Length != z.Length || x.Length < 3)
+        {
             throw new ArgumentException("Need at least 3 aligned samples.");
+        }
 
         int n = x.Length;
         var K = Matrix<double>.Build.Dense(n + 3, n + 3);
         for (int i = 0; i < n; i++)
-        for (int j = 0; j < n; j++)
         {
-            double r2 = (x[i] - x[j]) * (x[i] - x[j]) + (y[i] - y[j]) * (y[i] - y[j]);
-            K[i, j] = Basis(r2);
+            for (int j = 0; j < n; j++)
+            {
+                double r2 = (x[i] - x[j]) * (x[i] - x[j]) + (y[i] - y[j]) * (y[i] - y[j]);
+                K[i, j] = Basis(r2);
+            }
         }
 
         for (int i = 0; i < n; i++)
@@ -46,7 +50,10 @@ public sealed class ThinPlateSpline2D
         }
 
         var rhs = Vector<double>.Build.Dense(n + 3);
-        for (int i = 0; i < n; i++) rhs[i] = z[i];
+        for (int i = 0; i < n; i++)
+        {
+            rhs[i] = z[i];
+        }
 
         var sol = K.QR().Solve(rhs);
         var w = sol.SubVector(0, n);
@@ -68,7 +75,11 @@ public sealed class ThinPlateSpline2D
 
     private static double Basis(double r2)
     {
-        if (r2 < 1e-24) return 0;
+        if (r2 < 1e-24)
+        {
+            return 0;
+        }
+
         double r = Math.Sqrt(r2);
         return r2 * Math.Log(r2);
     }

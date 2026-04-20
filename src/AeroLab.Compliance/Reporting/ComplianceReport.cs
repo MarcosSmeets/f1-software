@@ -32,9 +32,18 @@ public static class ComplianceReportBuilder
 
         ComplianceAlertLevel alert = ComplianceAlertLevel.Ok;
         double worst = Math.Max(wPct, cPct);
-        if (worst >= 100) alert = ComplianceAlertLevel.OverBudget;
-        else if (worst >= 95) alert = ComplianceAlertLevel.Critical;
-        else if (worst >= 80) alert = ComplianceAlertLevel.Warning;
+        if (worst >= 100)
+        {
+            alert = ComplianceAlertLevel.OverBudget;
+        }
+        else if (worst >= 95)
+        {
+            alert = ComplianceAlertLevel.Critical;
+        }
+        else if (worst >= 80)
+        {
+            alert = ComplianceAlertLevel.Warning;
+        }
 
         return new ComplianceSummary(
             constructorsRank,

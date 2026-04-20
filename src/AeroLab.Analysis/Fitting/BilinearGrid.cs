@@ -9,7 +9,10 @@ public sealed class BilinearGrid
     public BilinearGrid(double[] x, double[] y, double[,] f)
     {
         if (f.GetLength(0) != x.Length || f.GetLength(1) != y.Length)
+        {
             throw new ArgumentException("Dimensions of f must match x and y lengths.");
+        }
+
         _x = x;
         _y = y;
         _f = f;
@@ -38,13 +41,28 @@ public sealed class BilinearGrid
 
     private static int ClampedFloorIndex(double[] nodes, double value)
     {
-        if (value <= nodes[0]) return 0;
-        if (value >= nodes[^1]) return nodes.Length - 2;
+        if (value <= nodes[0])
+        {
+            return 0;
+        }
+
+        if (value >= nodes[^1])
+        {
+            return nodes.Length - 2;
+        }
+
         int lo = 0, hi = nodes.Length - 1;
         while (hi - lo > 1)
         {
             int mid = (lo + hi) >> 1;
-            if (nodes[mid] <= value) lo = mid; else hi = mid;
+            if (nodes[mid] <= value)
+            {
+                lo = mid;
+            }
+            else
+            {
+                hi = mid;
+            }
         }
         return lo;
     }

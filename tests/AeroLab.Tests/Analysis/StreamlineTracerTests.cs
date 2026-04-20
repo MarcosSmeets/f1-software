@@ -12,6 +12,8 @@ public class StreamlineTracerTests
         var line = StreamlineTracer.TraceForward(field, seed, stepSize: 0.15, maxSteps: 150);
         line.Count.Should().BeGreaterThan(5);
         foreach (Vec3 p in line)
+        {
             p.Z.Should().BeGreaterThanOrEqualTo(-1);
+        }
     }
 }

@@ -11,7 +11,9 @@ public static class ReynoldsScaler
     public static double ScaleCd(double cdAtReferenceRe, double referenceRe, double targetRe)
     {
         if (referenceRe <= 0 || targetRe <= 0)
+        {
             throw new ArgumentOutOfRangeException(nameof(referenceRe), "Reynolds numbers must be positive.");
+        }
 
         double ratio = Math.Pow(targetRe / referenceRe, CdReynoldsExponent);
         return cdAtReferenceRe * ratio;

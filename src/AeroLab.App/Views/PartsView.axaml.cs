@@ -21,7 +21,9 @@ public partial class PartsView : UserControl
             var cl = this.FindControl<ScottPlot.Avalonia.AvaPlot>("ClBreakPlotControl");
             var cd = this.FindControl<ScottPlot.Avalonia.AvaPlot>("CdBreakPlotControl");
             if (cl is not null && cd is not null)
+            {
                 vm.AttachBreakdownPlots(cl, cd);
+            }
         }
     }
 }

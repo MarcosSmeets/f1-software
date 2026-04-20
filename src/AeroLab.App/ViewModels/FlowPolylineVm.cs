@@ -10,7 +10,10 @@ public sealed class FlowPolylineVm
     {
         Points = new AvaloniaList<Point>();
         foreach (Point p in points)
+        {
             Points.Add(p);
+        }
+
         Stroke = new SolidColorBrush(strokeColor);
         StrokeThickness = strokeWidth;
     }

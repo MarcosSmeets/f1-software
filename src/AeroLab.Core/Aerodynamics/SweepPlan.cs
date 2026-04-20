@@ -37,8 +37,14 @@ public sealed record SweepPlan(
         double dy = YawSteps <= 1 ? 0 : (YawMax.Value - YawMin.Value) / (YawSteps - 1);
 
         for (int i = 0; i < FrontSteps; i++)
-        for (int j = 0; j < RearSteps; j++)
-        for (int k = 0; k < YawSteps; k++)
-            yield return (FrontMin.Value + i * df, RearMin.Value + j * dr, YawMin.Value + k * dy);
+        {
+            for (int j = 0; j < RearSteps; j++)
+            {
+                for (int k = 0; k < YawSteps; k++)
+                {
+                    yield return (FrontMin.Value + i * df, RearMin.Value + j * dr, YawMin.Value + k * dy);
+                }
+            }
+        }
     }
 }

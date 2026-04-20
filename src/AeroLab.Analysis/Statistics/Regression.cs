@@ -8,7 +8,9 @@ public static class Regression
         IReadOnlyList<double> y)
     {
         if (x.Count != y.Count || x.Count < 2)
+        {
             throw new ArgumentException("Need at least two paired samples.");
+        }
 
         int n = x.Count;
         double mx = x.Average();

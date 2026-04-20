@@ -14,9 +14,15 @@ public sealed class BicubicGrid
     public BicubicGrid(double[] x, double[] y, double[,] f)
     {
         if (f.GetLength(0) != x.Length || f.GetLength(1) != y.Length)
+        {
             throw new ArgumentException("Grid dimensions must match axes.");
+        }
+
         if (x.Length < 2 || y.Length < 2)
+        {
             throw new ArgumentException("Need at least 2×2 nodes.");
+        }
+
         _x = x;
         _y = y;
         _f = f;
@@ -32,7 +38,10 @@ public sealed class BicubicGrid
         {
             var column = new double[_y.Length];
             for (int j = 0; j < _y.Length; j++)
+            {
                 column[j] = _f[i, j];
+            }
+
             var splineY = CubicSpline.InterpolateNaturalSorted(_y, column);
             zx[i] = splineY.Interpolate(yEval);
         }
