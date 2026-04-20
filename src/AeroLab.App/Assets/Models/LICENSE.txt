@@ -1,0 +1,9 @@
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+The mesh f1_style_car.glb in this directory was authored for the AeroLab project using the repository's CarGlbGenerator tool (SharpGLTF) and is dedicated to the public domain under CC0 1.0.
+
+Statement of intent: to the extent possible under law, the authors waive all copyright and related rights to this 3D mesh.
+
+Full CC0 text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

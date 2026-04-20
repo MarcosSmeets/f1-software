@@ -13,7 +13,7 @@
 | **Correlation** | Ativo | Correlação CFD↔túnel pareada, estatísticas de regressão em CL/CD, scatter e heatmap de divergência ΔCL. |
 | **ATR Compliance** | Ativo | Sliding scale ilustrativa vs rank de construtor, ledger de uso WTT / CFD MAUh, gráfico acumulado vs caps, níveis de alerta 80 / 95 / 100%. |
 | **Parts Evaluation** | Ativo | Teste t pareado sobre ΔCL em malha igual (baseline vs ganho sintético de CL). |
-| **Flow 3D** | Ativo | Visualização ilustrativa: campo inviscid sintético + RK4 para linhas de corrente e silhueta wireframe (não substitui CFD nem malha real). |
+| **Flow 3D** | Ativo | Visualização ilustrativa: campo inviscid sintético + RK4 para linhas de corrente e silhueta do veículo (malha glTF CC0 em `Assets/Models/` + fallback wireframe; não substitui CFD nem malha real). |
 
 Persistência opcional de runs em **Parquet** (`ParquetRunRepository`), sessões com manifesto JSON (`SessionStore`), export CSV (`CsvExporter`).
 
@@ -25,7 +25,7 @@ Persistência opcional de runs em **Parquet** (`ParquetRunRepository`), sessões
 
 CI executa um **gate de cobertura** (linha ≥80% em `AeroLab.Analysis` e `AeroLab.Compliance`) via `scripts/check_coverage_gate.py`.
 
-Assets 3D: ver [docs/GLTF_ASSETS.md](docs/GLTF_ASSETS.md).
+Malha Flow (`f1_style_car.glb`): origem e licença em [src/AeroLab.App/Assets/Models/README.txt](src/AeroLab.App/Assets/Models/README.txt); guia em [docs/GLTF_ASSETS.md](docs/GLTF_ASSETS.md).
 
 ## Modelo físico (sintético)
 

@@ -23,5 +23,10 @@
     <ProjectReference Include="..\..\src\AeroLab.Analysis\AeroLab.Analysis.csproj" />
     <ProjectReference Include="..\..\src\AeroLab.Data\AeroLab.Data.csproj" />
     <ProjectReference Include="..\..\src\AeroLab.Compliance\AeroLab.Compliance.csproj" />
+    <ProjectReference Include="..\..\src\AeroLab.App\AeroLab.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="TestData\box.glb" />
   </ItemGroup>
 </Project>

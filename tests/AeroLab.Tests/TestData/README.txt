@@ -1,0 +1,1 @@
+box.glb is the Khronos "Box" glTF sample (https://github.com/KhronosGroup/glTF-Sample-Models) used only in unit tests to exercise GltfCarGeometry. See the sample model’s own license in that repository.

@@ -3,6 +3,7 @@ using AeroLab.Analysis.FlowSynth;
 using AeroLab.App.Flow;
 using AeroLab.App.Services;
 using Avalonia;
+using Avalonia.Platform;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -50,7 +51,20 @@ public partial class FlowVisualizationViewModel : ViewModelBase
             double scale = 42;
             var center = new System.Numerics.Vector2(420, 280);
 
-            foreach ((Vec3 a, Vec3 b) in CarWireframe.EdgesMm())
+            IReadOnlyList<(Vec3 A, Vec3 B)> carEdges = CarWireframe.EdgesMm();
+            try
+            {
+                using Stream stream = AssetLoader.Open(new Uri(GltfCarGeometry.DefaultCarAssetUri));
+                if (GltfCarGeometry.TryLoadEdges(stream, out IReadOnlyList<(Vec3 A, Vec3 B)> gltfEdges) &&
+                    gltfEdges.Count > 0)
+                    carEdges = gltfEdges;
+            }
+            catch
+            {
+                // Missing asset or invalid GLB — keep CarWireframe placeholder.
+            }
+
+            foreach ((Vec3 a, Vec3 b) in carEdges)
             {
                 Point pa = FlowProjector.Project(a, YawDegrees, 12, scale, center);
                 Point pb = FlowProjector.Project(b, YawDegrees, 12, scale, center);
