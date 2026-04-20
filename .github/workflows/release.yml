@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'AeroLab.sln', 'src/**/*.csproj', 'tests/**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Restore
+        run: dotnet restore AeroLab.sln
+
+      - name: Build
+        run: dotnet build AeroLab.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test tests/AeroLab.Tests/AeroLab.Tests.csproj -c Release --no-build --verbosity normal
+
+      - name: Publish AeroLab.App (win-x64, self-contained)
+        run: >
+          dotnet publish src/AeroLab.App/AeroLab.App.csproj
+          -c Release -r win-x64 --self-contained true
+          -o "${{ github.workspace }}/publish"
+
+      - name: Package zip
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:GITHUB_WORKSPACE ("AeroLab-win-x64-{0}.zip" -f "${{ github.ref_name }}")
+          Compress-Archive -Path (Join-Path $env:GITHUB_WORKSPACE 'publish\*') -DestinationPath $zip -Force
+
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: AeroLab-win-x64-${{ github.ref_name }}.zip
+          generate_release_notes: true

@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AeroLab.App.ViewModels"
+             x:DataType="vm:FlowVisualizationViewModel"
+             x:Class="AeroLab.App.Views.FlowVisualizationView">
+
+  <Grid RowDefinitions="Auto,*" Margin="16">
+
+    <Border Grid.Row="0" Classes="card" Padding="16,12" Margin="0,0,0,12">
+      <StackPanel Orientation="Horizontal" Spacing="18">
+        <TextBlock Classes="moduleTitle" Text="FLOW · 3D (ilustrativo)"/>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" VerticalAlignment="Center" Text="β (visual) °"/>
+          <NumericUpDown Value="{Binding YawDegrees}" Minimum="-15" Maximum="15" Width="90" Increment="0.5"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" VerticalAlignment="Center" Text="Stall blend"/>
+          <NumericUpDown Value="{Binding StallBlend}" Minimum="0" Maximum="1" Width="90" Increment="0.05"/>
+        </StackPanel>
+        <Button Classes="accent"
+                Content="⏵ Gerar campo + linhas"
+                Command="{Binding GenerateCommand}"
+                IsEnabled="{Binding !IsBusy}"/>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="1" Classes="card" Padding="8">
+      <Grid RowDefinitions="*,Auto">
+        <Border Background="#0E1014" CornerRadius="6">
+          <ItemsControl ItemsSource="{Binding Polylines}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <Canvas Width="880" Height="560" ClipToBounds="True"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FlowPolylineVm">
+                <Polyline Points="{Binding Points}"
+                          Stroke="{Binding Stroke}"
+                          StrokeThickness="{Binding StrokeThickness}"
+                          StrokeJoin="Round"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+        <TextBlock Grid.Row="1" Classes="status" Margin="12,10,12,4" Text="{Binding StatusText}" TextWrapping="Wrap"/>
+      </Grid>
+    </Border>
+
+  </Grid>
+</UserControl>

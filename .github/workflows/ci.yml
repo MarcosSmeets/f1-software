@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
@@ -17,6 +24,14 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'AeroLab.sln', 'src/**/*.csproj', 'tests/**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
       - name: Restore
         run: dotnet restore AeroLab.sln
 
@@ -26,7 +41,15 @@ jobs:
       - name: Test
         run: dotnet test tests/AeroLab.Tests/AeroLab.Tests.csproj -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
 
-      - name: Upload coverage
+      - name: Upload coverage to Codecov
+        if: ${{ success() && secrets.CODECOV_TOKEN != '' }}
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: tests/AeroLab.Tests/TestResults/**/coverage.cobertura.xml
+          fail_ci_if_error: false
+
+      - name: Upload coverage artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
