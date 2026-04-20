@@ -17,6 +17,9 @@
           <TextBlock Classes="label" VerticalAlignment="Center" Text="Stall blend"/>
           <NumericUpDown Value="{Binding StallBlend}" Minimum="0" Maximum="1" Width="90" Increment="0.05"/>
         </StackPanel>
+        <CheckBox Content="Sync Aero Map workspace"
+                  IsChecked="{Binding SyncFromWorkspace}"
+                  VerticalAlignment="Center"/>
         <Button Classes="accent"
                 Content="⏵ Gerar campo + linhas"
                 Command="{Binding GenerateCommand}"

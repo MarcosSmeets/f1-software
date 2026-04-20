@@ -1,21 +1,22 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AeroLab.App.ViewModels"
+             xmlns:sp="using:ScottPlot.Avalonia"
              x:DataType="vm:PartsViewModel"
              x:Class="AeroLab.App.Views.PartsView">
 
   <Grid Margin="16">
     <Border Classes="card" Padding="24">
-      <Grid RowDefinitions="Auto,Auto,*">
+      <Grid RowDefinitions="Auto,Auto,Auto,*">
         <TextBlock Classes="moduleTitle" Grid.Row="0" Text="PARTS EVALUATION"/>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="18" Margin="0,16,0,24">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="18" Margin="0,16,0,12">
           <StackPanel Orientation="Horizontal" Spacing="6">
             <TextBlock Classes="label" VerticalAlignment="Center" Text="Seed"/>
             <NumericUpDown Value="{Binding Seed}" Minimum="0" Maximum="99999" Width="110"/>
           </StackPanel>
           <Button Classes="accent" Content="⏵ Avaliar baseline vs +5% CL" Command="{Binding EvaluateCommand}"/>
         </StackPanel>
-        <StackPanel Grid.Row="2" Spacing="12">
+        <StackPanel Grid.Row="2" Spacing="10" Margin="0,0,0,12">
           <TextBlock Classes="status" Text="{Binding StatusText}" TextWrapping="Wrap"/>
           <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
             <TextBlock Grid.Row="0" Classes="label" Text="Mean dCL"/>
@@ -26,6 +27,14 @@
             <TextBlock Grid.Row="2" Grid.Column="1" Classes="metric" Text="{Binding PValue}"/>
           </Grid>
         </StackPanel>
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" MinHeight="280">
+          <Border Classes="card" Grid.Column="0" Margin="0,0,8,0" Padding="4">
+            <sp:AvaPlot x:Name="ClBreakPlotControl" />
+          </Border>
+          <Border Classes="card" Grid.Column="1" Margin="8,0,0,0" Padding="4">
+            <sp:AvaPlot x:Name="CdBreakPlotControl" />
+          </Border>
+        </Grid>
       </Grid>
     </Border>
   </Grid>

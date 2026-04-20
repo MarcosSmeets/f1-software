@@ -39,14 +39,22 @@ jobs:
         run: dotnet build AeroLab.sln -c Release --no-restore
 
       - name: Test
-        run: dotnet test tests/AeroLab.Tests/AeroLab.Tests.csproj -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
+        run: >-
+          dotnet test tests/AeroLab.Tests/AeroLab.Tests.csproj
+          -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
+          --results-directory "${{ github.workspace }}/TestResults"
+
+      - name: Coverage gate (Analysis + Compliance ≥80% line rate)
+        run: |
+          COV=$(find "${{ github.workspace }}/TestResults" -name 'coverage.cobertura.xml' | head -1)
+          python3 scripts/check_coverage_gate.py "$COV"
 
       - name: Upload coverage to Codecov
         if: success()
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: tests/AeroLab.Tests/TestResults/**/coverage.cobertura.xml
+          files: TestResults/**/coverage.cobertura.xml
           fail_ci_if_error: false
 
       - name: Upload coverage artifact
@@ -54,4 +62,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage
-          path: tests/AeroLab.Tests/TestResults/**/coverage.cobertura.xml
+          path: TestResults/**/coverage.cobertura.xml

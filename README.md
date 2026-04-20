@@ -17,6 +17,16 @@
 
 Persistência opcional de runs em **Parquet** (`ParquetRunRepository`), sessões com manifesto JSON (`SessionStore`), export CSV (`CsvExporter`).
 
+## Workspace na UI
+
+- **Último run de túnel** (Aero Map) alimenta o estado partilhado (`WorkspaceState`): resumo na barra lateral, export e **Flow 3D** (opcional “Sync Aero Map workspace” para β / stall blend sugeridos).
+- **Exportar pasta**: manifest `aerolab-export.json` + run em Parquet no directório escolhido.
+- **Importar CSV**: formato compatível com `CsvExporter` (ver testes em `CsvRunImporterTests`).
+
+CI executa um **gate de cobertura** (linha ≥80% em `AeroLab.Analysis` e `AeroLab.Compliance`) via `scripts/check_coverage_gate.py`.
+
+Assets 3D: ver [docs/GLTF_ASSETS.md](docs/GLTF_ASSETS.md).
+
 ## Modelo físico (sintético)
 
 Curva de downforce com solo e stall de porpoising + ruído específico de túnel vs CFD conforme especificação do projeto.
@@ -46,5 +56,3 @@ tests/AeroLab.Tests       # xUnit + FluentAssertions
 ## Bibliotecas principais
 
 MathNet.Numerics, ScottPlot.Avalonia, Parquet.Net, CsvHelper, CommunityToolkit.Mvvm.
-
-Assets 3D: geometria placeholder em código (`CarWireframe`); pode substituir por modelo glTF licenciado ligando um loader à mesma pipeline de projeção.

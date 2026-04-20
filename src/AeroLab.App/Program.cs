@@ -3,6 +3,7 @@ using System.IO;
 using AeroLab.Analysis.AeroMaps;
 using AeroLab.Analysis.Correlation;
 using AeroLab.Analysis.Parts;
+using AeroLab.App.Services;
 using AeroLab.App.ViewModels;
 using AeroLab.Compliance.Ledger;
 using AeroLab.Core.Abstractions;
@@ -40,6 +41,8 @@ public static class Program
         services.AddSingleton<SyntheticRunGenerator>();
         services.AddSingleton<ComplianceLedger>();
         services.AddSingleton<PartEvaluator>();
+        services.AddSingleton<WorkspaceState>();
+        services.AddSingleton<WorkspaceExportService>();
 
         string runsDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

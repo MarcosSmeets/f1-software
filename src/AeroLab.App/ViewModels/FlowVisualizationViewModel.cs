@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using AeroLab.Analysis.FlowSynth;
 using AeroLab.App.Flow;
+using AeroLab.App.Services;
 using Avalonia;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -10,9 +11,13 @@ namespace AeroLab.App.ViewModels;
 
 public partial class FlowVisualizationViewModel : ViewModelBase
 {
+    private readonly WorkspaceState _workspace;
+
     [ObservableProperty] private double _yawDegrees = 3;
 
     [ObservableProperty] private double _stallBlend = 0.35;
+
+    [ObservableProperty] private bool _syncFromWorkspace = true;
 
     [ObservableProperty] private string _statusText =
         "Campo sintético ilustrativo — não é CFD. Ajuste β e gere linhas de corrente.";
@@ -21,12 +26,24 @@ public partial class FlowVisualizationViewModel : ViewModelBase
 
     public ObservableCollection<FlowPolylineVm> Polylines { get; } = [];
 
+    public FlowVisualizationViewModel(WorkspaceState workspace)
+    {
+        _workspace = workspace;
+    }
+
     [RelayCommand]
     private Task GenerateAsync()
     {
         IsBusy = true;
         try
         {
+            if (SyncFromWorkspace)
+            {
+                (double y, double st) = _workspace.GetSuggestedFlowParameters();
+                YawDegrees = y;
+                StallBlend = st;
+            }
+
             Polylines.Clear();
             var field = new SyntheticWindField(45, YawDegrees, StallBlend);
 

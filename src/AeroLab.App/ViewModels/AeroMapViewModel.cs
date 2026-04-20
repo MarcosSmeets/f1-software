@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using AeroLab.App.Services;
 using AeroLab.Core.Abstractions;
 using AeroLab.Core.Aerodynamics;
 using AeroLab.Data.Synthetic;
@@ -13,6 +14,7 @@ public partial class AeroMapViewModel : ViewModelBase
 {
     private readonly SyntheticRunGenerator _generator;
     private readonly IAeroMapBuilder _mapBuilder;
+    private readonly WorkspaceState _workspace;
 
     private AvaPlot? _clControl;
     private AvaPlot? _cdControl;
@@ -28,10 +30,11 @@ public partial class AeroMapViewModel : ViewModelBase
     [ObservableProperty] private double _peakEfficiency;
     [ObservableProperty] private bool _isBusy;
 
-    public AeroMapViewModel(SyntheticRunGenerator generator, IAeroMapBuilder mapBuilder)
+    public AeroMapViewModel(SyntheticRunGenerator generator, IAeroMapBuilder mapBuilder, WorkspaceState workspace)
     {
         _generator = generator;
         _mapBuilder = mapBuilder;
+        _workspace = workspace;
     }
 
     public void AttachPlots(AvaPlot cl, AvaPlot cd)
@@ -71,6 +74,7 @@ public partial class AeroMapViewModel : ViewModelBase
 
             PeakCl = Max3D(map.CL);
             PeakEfficiency = MaxEfficiency(map);
+            _workspace.SetFromAeroMap(run, plan, PeakCl, Seed);
             int slice = System.Math.Clamp(YawSliceIndex, 0, map.YawAxis.Length - 1);
             StatusText = $"{run.PointCount} pontos • Re={run.Reynolds:0.#e+0} • slice β={map.YawAxis[slice]:0.0}°";
         }
