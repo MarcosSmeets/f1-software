@@ -121,7 +121,7 @@ jobs:
           tar -czf "$GITHUB_WORKSPACE/AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.tar.gz" -C publish .
 
       - name: Upload package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: AeroLab-${{ matrix.rid }}
           path: |
