@@ -42,7 +42,7 @@ jobs:
         run: dotnet test tests/AeroLab.Tests/AeroLab.Tests.csproj -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
 
       - name: Upload coverage to Codecov
-        if: ${{ success() && secrets.CODECOV_TOKEN != '' }}
+        if: success()
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
