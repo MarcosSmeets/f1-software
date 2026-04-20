@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\AeroLab.Core\AeroLab.Core.csproj" />
+  </ItemGroup>
+</Project>

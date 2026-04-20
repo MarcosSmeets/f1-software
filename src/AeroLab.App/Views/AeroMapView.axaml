@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AeroLab.App.ViewModels"
+             xmlns:sp="using:ScottPlot.Avalonia"
+             x:DataType="vm:AeroMapViewModel"
+             x:Class="AeroLab.App.Views.AeroMapView">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+    <Border Grid.Row="0" Classes="card" Padding="16,12" Margin="0,0,0,12">
+      <StackPanel Orientation="Horizontal" Spacing="18">
+        <TextBlock Classes="moduleTitle" Text="AERO MAP" />
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" Text="Seed" VerticalAlignment="Center"/>
+          <NumericUpDown Value="{Binding Seed}" Minimum="0" Maximum="99999" Width="110" Increment="1"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" Text="Front steps" VerticalAlignment="Center"/>
+          <NumericUpDown Value="{Binding FrontSteps}" Minimum="3" Maximum="41" Width="90" Increment="1"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" Text="Rear steps" VerticalAlignment="Center"/>
+          <NumericUpDown Value="{Binding RearSteps}" Minimum="3" Maximum="41" Width="90" Increment="1"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" Text="Yaw steps" VerticalAlignment="Center"/>
+          <NumericUpDown Value="{Binding YawSteps}" Minimum="1" Maximum="9" Width="80" Increment="1"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" Text="β slice" VerticalAlignment="Center"/>
+          <NumericUpDown Value="{Binding YawSliceIndex}" Minimum="0" Maximum="8" Width="80" Increment="1"/>
+        </StackPanel>
+        <Button Classes="accent"
+                Content="⏵ Gerar"
+                Command="{Binding GenerateCommand}"
+                IsEnabled="{Binding !IsBusy}"/>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,*" >
+      <Border Classes="card" Grid.Column="0" Margin="0,0,6,0" Padding="4">
+        <sp:AvaPlot x:Name="ClPlotControl" />
+      </Border>
+      <Border Classes="card" Grid.Column="1" Margin="6,0,0,0" Padding="4">
+        <sp:AvaPlot x:Name="CdPlotControl" />
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="card" Margin="0,12,0,0" Padding="14,10">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <TextBlock Grid.Column="0" Text="{Binding StatusText}" Classes="status"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" Margin="24,0">
+          <TextBlock>
+            <Run Classes="label" Text="Peak CL  "/>
+            <Run Classes="metric" Text="{Binding PeakCl, StringFormat='{}{0:0.000}'}"/>
+          </TextBlock>
+          <TextBlock>
+            <Run Classes="label" Text="Peak L/D  "/>
+            <Run Classes="metric" Text="{Binding PeakEfficiency, StringFormat='{}{0:0.00}'}"/>
+          </TextBlock>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+  </Grid>
+</UserControl>

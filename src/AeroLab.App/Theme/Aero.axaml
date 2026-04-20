@@ -1,0 +1,138 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Styles.Resources>
+    <Color x:Key="AeroBackground">#0F1115</Color>
+    <Color x:Key="AeroSurface">#14171C</Color>
+    <Color x:Key="AeroSurfaceHigh">#1C2028</Color>
+    <Color x:Key="AeroBorder">#262B33</Color>
+    <Color x:Key="AeroAmber">#FFB000</Color>
+    <Color x:Key="AeroAmberDim">#B97C00</Color>
+    <Color x:Key="AeroCyan">#4FD0E7</Color>
+    <Color x:Key="AeroText">#E6E9EE</Color>
+    <Color x:Key="AeroMuted">#8A94A3</Color>
+    <SolidColorBrush x:Key="AeroBackgroundBrush" Color="{StaticResource AeroBackground}"/>
+    <SolidColorBrush x:Key="AeroSurfaceBrush" Color="{StaticResource AeroSurface}"/>
+    <SolidColorBrush x:Key="AeroSurfaceHighBrush" Color="{StaticResource AeroSurfaceHigh}"/>
+    <SolidColorBrush x:Key="AeroBorderBrush" Color="{StaticResource AeroBorder}"/>
+    <SolidColorBrush x:Key="AeroAmberBrush" Color="{StaticResource AeroAmber}"/>
+    <SolidColorBrush x:Key="AeroAmberDimBrush" Color="{StaticResource AeroAmberDim}"/>
+    <SolidColorBrush x:Key="AeroTextBrush" Color="{StaticResource AeroText}"/>
+    <SolidColorBrush x:Key="AeroMutedBrush" Color="{StaticResource AeroMuted}"/>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{StaticResource AeroBackgroundBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource AeroTextBrush}"/>
+  </Style>
+
+  <Style Selector="TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource AeroTextBrush}"/>
+  </Style>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{StaticResource AeroSurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource AeroBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="6"/>
+  </Style>
+
+  <Style Selector="Border.sidebar">
+    <Setter Property="Background" Value="{StaticResource AeroSurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource AeroBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="0,0,1,0"/>
+  </Style>
+
+  <Style Selector="TextBlock.moduleTitle">
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Foreground" Value="{StaticResource AeroAmberBrush}"/>
+    <Setter Property="LetterSpacing" Value="2"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="TextBlock.brand">
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontSize" Value="18"/>
+    <Setter Property="Foreground" Value="{StaticResource AeroAmberBrush}"/>
+    <Setter Property="LetterSpacing" Value="3"/>
+  </Style>
+
+  <Style Selector="TextBlock.brandSub">
+    <Setter Property="FontSize" Value="10"/>
+    <Setter Property="Foreground" Value="{StaticResource AeroMutedBrush}"/>
+    <Setter Property="LetterSpacing" Value="2"/>
+  </Style>
+
+  <Style Selector="TextBlock.label">
+    <Setter Property="Foreground" Value="{StaticResource AeroMutedBrush}"/>
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+
+  <Style Selector="TextBlock.status">
+    <Setter Property="Foreground" Value="{StaticResource AeroMutedBrush}"/>
+    <Setter Property="FontFamily" Value="Consolas,Menlo,monospace"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="TextBlock.placeholder">
+    <Setter Property="Foreground" Value="{StaticResource AeroMutedBrush}"/>
+    <Setter Property="FontSize" Value="14"/>
+  </Style>
+
+  <Style Selector="Run.metric">
+    <Setter Property="Foreground" Value="{StaticResource AeroAmberBrush}"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontFamily" Value="Consolas,Menlo,monospace"/>
+  </Style>
+
+  <Style Selector="Run.label">
+    <Setter Property="Foreground" Value="{StaticResource AeroMutedBrush}"/>
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+
+  <Style Selector="Button.navItem">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="3,0,0,0"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{StaticResource AeroTextBrush}"/>
+    <Setter Property="Padding" Value="18,12"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="CornerRadius" Value="0"/>
+  </Style>
+
+  <Style Selector="Button.navItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource AeroSurfaceHighBrush}"/>
+    <Setter Property="TextElement.Foreground" Value="{StaticResource AeroTextBrush}"/>
+  </Style>
+
+  <Style Selector="Button.navItem.active">
+    <Setter Property="Background" Value="{StaticResource AeroSurfaceHighBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource AeroAmberBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource AeroAmberBrush}"/>
+  </Style>
+
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="{StaticResource AeroAmberBrush}"/>
+    <Setter Property="Foreground" Value="#0F1115"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Padding" Value="16,8"/>
+    <Setter Property="CornerRadius" Value="4"/>
+  </Style>
+
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource AeroAmberDimBrush}"/>
+    <Setter Property="TextElement.Foreground" Value="#0F1115"/>
+  </Style>
+
+  <Style Selector="NumericUpDown">
+    <Setter Property="Background" Value="{StaticResource AeroSurfaceHighBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource AeroBorderBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource AeroTextBrush}"/>
+  </Style>
+
+</Styles>

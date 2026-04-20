@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MathNet.Numerics" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AeroLab.Core\AeroLab.Core.csproj" />
+  </ItemGroup>
+</Project>

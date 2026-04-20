@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AeroLab.App.ViewModels"
+             x:DataType="vm:ComplianceViewModel"
+             x:Class="AeroLab.App.Views.ComplianceView">
+  <Border Classes="card" Margin="16" Padding="24">
+    <StackPanel Spacing="12" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <TextBlock Classes="moduleTitle" Text="ATR COMPLIANCE"/>
+      <TextBlock Classes="placeholder" Text="{Binding Message}"/>
+    </StackPanel>
+  </Border>
+</UserControl>

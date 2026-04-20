@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{77C36125-7F87-4FDF-A8B2-54687446246A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroLab.Core", "src\AeroLab.Core\AeroLab.Core.csproj", "{B2C518C7-552F-4B10-A5B7-C0B00725BBA7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroLab.Analysis", "src\AeroLab.Analysis\AeroLab.Analysis.csproj", "{FE492996-117B-440A-AEE2-080FB43C5097}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroLab.Data", "src\AeroLab.Data\AeroLab.Data.csproj", "{DAFC178E-5ED6-4FA6-AE66-38E576777C89}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroLab.Compliance", "src\AeroLab.Compliance\AeroLab.Compliance.csproj", "{53E3F16E-103B-4231-85B3-C6995BA16D8F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroLab.App", "src\AeroLab.App\AeroLab.App.csproj", "{7A9500CC-E2CF-4EA4-8645-959B1142721F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4D96BF42-94FB-4F9D-AFBD-7B92F9BEFAE9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroLab.Tests", "tests\AeroLab.Tests\AeroLab.Tests.csproj", "{500E5495-AA54-4590-9C1D-CDCF0351D4C5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B2C518C7-552F-4B10-A5B7-C0B00725BBA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2C518C7-552F-4B10-A5B7-C0B00725BBA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2C518C7-552F-4B10-A5B7-C0B00725BBA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2C518C7-552F-4B10-A5B7-C0B00725BBA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FE492996-117B-440A-AEE2-080FB43C5097}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE492996-117B-440A-AEE2-080FB43C5097}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE492996-117B-440A-AEE2-080FB43C5097}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE492996-117B-440A-AEE2-080FB43C5097}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAFC178E-5ED6-4FA6-AE66-38E576777C89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAFC178E-5ED6-4FA6-AE66-38E576777C89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAFC178E-5ED6-4FA6-AE66-38E576777C89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAFC178E-5ED6-4FA6-AE66-38E576777C89}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53E3F16E-103B-4231-85B3-C6995BA16D8F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53E3F16E-103B-4231-85B3-C6995BA16D8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53E3F16E-103B-4231-85B3-C6995BA16D8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53E3F16E-103B-4231-85B3-C6995BA16D8F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A9500CC-E2CF-4EA4-8645-959B1142721F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A9500CC-E2CF-4EA4-8645-959B1142721F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A9500CC-E2CF-4EA4-8645-959B1142721F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A9500CC-E2CF-4EA4-8645-959B1142721F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{500E5495-AA54-4590-9C1D-CDCF0351D4C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{500E5495-AA54-4590-9C1D-CDCF0351D4C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{500E5495-AA54-4590-9C1D-CDCF0351D4C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{500E5495-AA54-4590-9C1D-CDCF0351D4C5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B2C518C7-552F-4B10-A5B7-C0B00725BBA7} = {77C36125-7F87-4FDF-A8B2-54687446246A}
+		{FE492996-117B-440A-AEE2-080FB43C5097} = {77C36125-7F87-4FDF-A8B2-54687446246A}
+		{DAFC178E-5ED6-4FA6-AE66-38E576777C89} = {77C36125-7F87-4FDF-A8B2-54687446246A}
+		{53E3F16E-103B-4231-85B3-C6995BA16D8F} = {77C36125-7F87-4FDF-A8B2-54687446246A}
+		{7A9500CC-E2CF-4EA4-8645-959B1142721F} = {77C36125-7F87-4FDF-A8B2-54687446246A}
+		{500E5495-AA54-4590-9C1D-CDCF0351D4C5} = {4D96BF42-94FB-4F9D-AFBD-7B92F9BEFAE9}
+	EndGlobalSection
+EndGlobal

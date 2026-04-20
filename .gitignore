@@ -1,0 +1,29 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# NuGet
+*.nupkg
+packages/
+
+# Coverage
+coverage/
+TestResults/
+*.coverage
+*.coveragexml
+coverage.*.xml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
