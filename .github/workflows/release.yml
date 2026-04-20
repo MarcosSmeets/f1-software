@@ -1,9 +1,18 @@
+# CD: builds AeroLab.App zips per platform and attaches them to a GitHub Release.
+# Trigger push:   git tag v1.2.3 && git push origin v1.2.3
+# Trigger manual: Actions → Release → Run workflow → choose branch/tag (use an existing tag).
+
 name: Release
 
 on:
   push:
     tags:
       - 'v*.*.*'
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -13,6 +22,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Manual workflow must target a tag ref
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" != refs/tags/v* ]]; then
+            echo "::error::Run this workflow from a tag (Actions: Run workflow → pick tag v1.2.3). Not a branch."
+            exit 1
+          fi
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
