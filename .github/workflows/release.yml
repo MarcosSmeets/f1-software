@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    runs-on: windows-latest
+  verify:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -36,20 +36,78 @@ jobs:
       - name: Test
         run: dotnet test tests/AeroLab.Tests/AeroLab.Tests.csproj -c Release --no-build --verbosity normal
 
-      - name: Publish AeroLab.App (win-x64, self-contained)
+  publish:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            os: windows-latest
+          - rid: linux-x64
+            os: ubuntu-latest
+          - rid: osx-arm64
+            os: macos-latest
+          # Intel Mac (hosted x64); Apple Silicon uses osx-arm64 on macos-latest
+          - rid: osx-x64
+            os: macos-15-intel
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'AeroLab.sln', 'src/**/*.csproj', 'tests/**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Publish AeroLab.App
         run: >
           dotnet publish src/AeroLab.App/AeroLab.App.csproj
-          -c Release -r win-x64 --self-contained true
+          -c Release -r ${{ matrix.rid }} --self-contained true
           -o "${{ github.workspace }}/publish"
 
-      - name: Package zip
+      - name: Zip (Windows)
+        if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $zip = Join-Path $env:GITHUB_WORKSPACE ("AeroLab-win-x64-{0}.zip" -f "${{ github.ref_name }}")
+          $zip = Join-Path $env:GITHUB_WORKSPACE ("AeroLab-{0}-{1}.zip" -f "${{ matrix.rid }}", "${{ github.ref_name }}")
           Compress-Archive -Path (Join-Path $env:GITHUB_WORKSPACE 'publish\*') -DestinationPath $zip -Force
+
+      - name: Zip (macOS / Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          (cd publish && zip -r "$GITHUB_WORKSPACE/AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.zip" .)
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: AeroLab-${{ matrix.rid }}
+          path: AeroLab-${{ matrix.rid }}-${{ github.ref_name }}.zip
+
+  github_release:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all packages
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: AeroLab-*
+          merge-multiple: true
 
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: AeroLab-win-x64-${{ github.ref_name }}.zip
+          files: dist/*.zip
           generate_release_notes: true
