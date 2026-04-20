@@ -5,7 +5,12 @@ namespace AeroLab.Data.Synthetic;
 
 public sealed class SyntheticRunGenerator
 {
-    public Run Generate(SweepPlan plan, RunSource source, int seed, string configurationId = "baseline")
+    public Run Generate(
+        SweepPlan plan,
+        RunSource source,
+        int seed,
+        string configurationId = "baseline",
+        double clScale = 1.0)
     {
         var rng = new Random(seed);
         var spec = source switch
@@ -21,6 +26,11 @@ public sealed class SyntheticRunGenerator
         foreach (var (front, rear, yaw) in plan.Enumerate())
         {
             var truth = PorpoisingCurve.Evaluate(front, rear, yaw);
+            if (Math.Abs(clScale - 1.0) > 1e-12)
+            {
+                truth = new Coefficient(truth.CL * clScale, truth.CD, truth.CoPx, truth.CoPz);
+            }
+
             var measured = noise.Apply(truth);
             var sigma = noise.SigmaEstimate(truth);
 

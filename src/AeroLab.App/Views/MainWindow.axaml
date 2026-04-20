@@ -35,12 +35,15 @@
           <Button Classes="navItem"
                   Content="▸  PARTS EVAL."
                   Command="{Binding ShowPartsCommand}"/>
+          <Button Classes="navItem"
+                  Content="▸  FLOW 3D"
+                  Command="{Binding ShowFlowVisualizationCommand}"/>
         </StackPanel>
 
         <Border Grid.Row="2" Padding="18,12" BorderBrush="#262B33" BorderThickness="0,1,0,0">
           <StackPanel Spacing="2">
             <TextBlock Classes="label" Text="BUILD"/>
-            <TextBlock Classes="status" Text="v0.1 · phase 1"/>
+            <TextBlock Classes="status" Text="v0.2 · AeroLab suite"/>
           </StackPanel>
         </Border>
       </Grid>

@@ -1,12 +1,58 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AeroLab.App.ViewModels"
+             xmlns:sp="using:ScottPlot.Avalonia"
              x:DataType="vm:CorrelationViewModel"
              x:Class="AeroLab.App.Views.CorrelationView">
-  <Border Classes="card" Margin="16" Padding="24">
-    <StackPanel Spacing="12" VerticalAlignment="Center" HorizontalAlignment="Center">
-      <TextBlock Classes="moduleTitle" Text="CORRELATION"/>
-      <TextBlock Classes="placeholder" Text="{Binding Message}"/>
-    </StackPanel>
-  </Border>
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+    <Border Grid.Row="0" Classes="card" Padding="16,12" Margin="0,0,0,12">
+      <StackPanel Orientation="Horizontal" Spacing="18">
+        <TextBlock Classes="moduleTitle" Text="CORRELATION"/>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" Text="Seed" VerticalAlignment="Center"/>
+          <NumericUpDown Value="{Binding Seed}" Minimum="0" Maximum="99999" Width="110" Increment="1"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" Text="β slice" VerticalAlignment="Center"/>
+          <NumericUpDown Value="{Binding YawSliceIndex}" Minimum="0" Maximum="8" Width="80" Increment="1"/>
+        </StackPanel>
+        <Button Classes="accent"
+                Content="⏵ Gerar + correlacionar"
+                Command="{Binding GenerateCommand}"
+                IsEnabled="{Binding !IsBusy}"/>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,*" MinHeight="360">
+      <Border Classes="card" Grid.Column="0" Margin="0,0,6,0" Padding="4">
+        <sp:AvaPlot x:Name="ScatterPlotControl" />
+      </Border>
+      <Border Classes="card" Grid.Column="1" Margin="6,0,0,0" Padding="4">
+        <sp:AvaPlot x:Name="HeatmapPlotControl" />
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="card" Margin="0,12,0,0" Padding="14,10">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Grid.Column="0" Text="{Binding StatusText}" Classes="status"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" Margin="24,0">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="label" Text="R²(CL)"/>
+            <TextBlock Classes="metric" Text="{Binding RSquaredCl, StringFormat=n3}"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="label" Text="RMSE"/>
+            <TextBlock Classes="metric" Text="{Binding RmseCl, StringFormat=n3}"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="label" Text="Bias"/>
+            <TextBlock Classes="metric" Text="{Binding BiasCl, StringFormat=n3}"/>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+  </Grid>
 </UserControl>

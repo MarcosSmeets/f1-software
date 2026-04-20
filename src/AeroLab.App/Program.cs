@@ -1,7 +1,12 @@
 using System;
+using System.IO;
 using AeroLab.Analysis.AeroMaps;
+using AeroLab.Analysis.Correlation;
+using AeroLab.Analysis.Parts;
 using AeroLab.App.ViewModels;
+using AeroLab.Compliance.Ledger;
 using AeroLab.Core.Abstractions;
+using AeroLab.Data.Persistence;
 using AeroLab.Data.Synthetic;
 using Avalonia;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,12 +36,23 @@ public static class Program
 
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IAeroMapBuilder, AeroMapBuilder>();
+        services.AddSingleton<ICorrelationEngine, CorrelationEngine>();
         services.AddSingleton<SyntheticRunGenerator>();
+        services.AddSingleton<ComplianceLedger>();
+        services.AddSingleton<PartEvaluator>();
+
+        string runsDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "AeroLab",
+            "runs");
+        Directory.CreateDirectory(runsDir);
+        services.AddSingleton<IRunRepository>(_ => new ParquetRunRepository(runsDir));
 
         services.AddTransient<AeroMapViewModel>();
         services.AddTransient<CorrelationViewModel>();
         services.AddTransient<ComplianceViewModel>();
         services.AddTransient<PartsViewModel>();
+        services.AddTransient<FlowVisualizationViewModel>();
         services.AddTransient<ShellViewModel>();
         services.AddTransient<MainWindowViewModel>();
 

@@ -29,9 +29,9 @@ public sealed class AeroMapBuilder : IAeroMapBuilder
 
             var (clGrid, cdGrid, copGrid) = BuildGridsForSlice(slice, axes.FrontNodes, axes.RearNodes);
 
-            var clInterp = new BilinearGrid(axes.FrontNodes, axes.RearNodes, clGrid);
-            var cdInterp = new BilinearGrid(axes.FrontNodes, axes.RearNodes, cdGrid);
-            var copInterp = new BilinearGrid(axes.FrontNodes, axes.RearNodes, copGrid);
+            var clInterp = new BicubicGrid(axes.FrontNodes, axes.RearNodes, clGrid);
+            var cdInterp = new BicubicGrid(axes.FrontNodes, axes.RearNodes, cdGrid);
+            var copInterp = new BicubicGrid(axes.FrontNodes, axes.RearNodes, copGrid);
 
             for (int i = 0; i < frontResolution; i++)
             for (int j = 0; j < rearResolution; j++)

@@ -9,6 +9,7 @@ public partial class ShellViewModel : ViewModelBase
     private readonly CorrelationViewModel _correlation;
     private readonly ComplianceViewModel _compliance;
     private readonly PartsViewModel _parts;
+    private readonly FlowVisualizationViewModel _flow;
 
     [ObservableProperty] private ViewModelBase _current;
     [ObservableProperty] private string _activeModule = "Aero Map";
@@ -17,12 +18,14 @@ public partial class ShellViewModel : ViewModelBase
         AeroMapViewModel aeroMap,
         CorrelationViewModel correlation,
         ComplianceViewModel compliance,
-        PartsViewModel parts)
+        PartsViewModel parts,
+        FlowVisualizationViewModel flow)
     {
         _aeroMap = aeroMap;
         _correlation = correlation;
         _compliance = compliance;
         _parts = parts;
+        _flow = flow;
         _current = aeroMap;
     }
 
@@ -52,5 +55,12 @@ public partial class ShellViewModel : ViewModelBase
     {
         Current = _parts;
         ActiveModule = "Parts Evaluation";
+    }
+
+    [RelayCommand]
+    private void ShowFlowVisualization()
+    {
+        Current = _flow;
+        ActiveModule = "Flow 3D";
     }
 }

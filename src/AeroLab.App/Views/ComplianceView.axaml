@@ -1,12 +1,60 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AeroLab.App.ViewModels"
+             xmlns:sp="using:ScottPlot.Avalonia"
              x:DataType="vm:ComplianceViewModel"
              x:Class="AeroLab.App.Views.ComplianceView">
-  <Border Classes="card" Margin="16" Padding="24">
-    <StackPanel Spacing="12" VerticalAlignment="Center" HorizontalAlignment="Center">
-      <TextBlock Classes="moduleTitle" Text="ATR COMPLIANCE"/>
-      <TextBlock Classes="placeholder" Text="{Binding Message}"/>
-    </StackPanel>
-  </Border>
+
+  <Grid RowDefinitions="Auto,*" Margin="16">
+
+    <Border Grid.Row="0" Classes="card" Padding="16,12" Margin="0,0,0,12">
+      <StackPanel Orientation="Horizontal" Spacing="18">
+        <TextBlock Classes="moduleTitle" Text="ATR COMPLIANCE"/>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" VerticalAlignment="Center" Text="Construtores rank"/>
+          <NumericUpDown Value="{Binding ConstructorsRank}" Minimum="1" Maximum="10" Width="70"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" VerticalAlignment="Center" Text="+WTT (h)"/>
+          <NumericUpDown Value="{Binding WttAdd}" Minimum="0" Maximum="48" Width="90" Increment="0.5"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="label" VerticalAlignment="Center" Text="+CFD MAUh"/>
+          <NumericUpDown Value="{Binding CfdAdd}" Minimum="0" Maximum="120" Width="90" Increment="1"/>
+        </StackPanel>
+        <Button Classes="accent" Content="Registar uso" Command="{Binding AddUsageCommand}"/>
+        <Button Content="Demo trimestre" Command="{Binding SeedDemoCommand}"/>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" RowDefinitions="*,Auto">
+      <Border Classes="card" Padding="4">
+        <sp:AvaPlot x:Name="CompliancePlotControl" MinHeight="420"/>
+      </Border>
+      <Border Grid.Row="1" Classes="card" Margin="0,12,0,0" Padding="14,10">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="status" Text="{Binding StatusText}" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Classes="label" Text="Alerta"/>
+              <TextBlock Classes="metric" Text="{Binding AlertText}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Classes="label" Text="WTT usado/cap"/>
+              <TextBlock Classes="metric" Text="{Binding WttUsed, StringFormat=n1}"/>
+              <TextBlock Text="/"/>
+              <TextBlock Classes="metric" Text="{Binding WttCap, StringFormat=n1}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Classes="label" Text="CFD usado/cap"/>
+              <TextBlock Classes="metric" Text="{Binding CfdUsed, StringFormat=n1}"/>
+              <TextBlock Text="/"/>
+              <TextBlock Classes="metric" Text="{Binding CfdCap, StringFormat=n1}"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+  </Grid>
 </UserControl>
